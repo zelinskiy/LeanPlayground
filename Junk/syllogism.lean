@@ -1,5 +1,4 @@
--- We use a namespace to keep things organized, similar to Agda's module
-namespace Aristotle
+namespace Syllogism
 
 axiom Term : Type
 
@@ -15,14 +14,11 @@ structure CategoricalProposition where
   quantity : Quantity
   quality  : Quality
   subject  : Term
-  predicate : Term -- 'object' in your Agda code
+  predicate : Term
 
--- 3. The Turnstile (⊢) Notation
--- We postulate a 'Proof' property for propositions
 axiom Proof : CategoricalProposition → Prop
 notation "⊢" p => Proof p
 
--- 4. Defining the A, I, E, O propositions
 -- Standard Scholastic names: A (All), E (No), I (Some), O (Some...not)
 def All_are (s p : Term) : CategoricalProposition :=
   ⟨.universal, .affirmative, s, p⟩
@@ -52,10 +48,34 @@ def complement : Quality → Quality
 noncomputable def obvert : CategoricalProposition → CategoricalProposition
   | ⟨quant, qual, s, p⟩ => ⟨quant, complement qual, s, neg p⟩
 
-axiom Barbara {S M P : Term} :
-  (⊢ All_are M P) → (⊢ All_are S M) → (⊢ All_are S P)
+-- Figure 1: The "Perfect" Moods
+axiom Barbara {S M P : Term}   : (⊢ All_are M P) → (⊢ All_are S M) → (⊢ All_are S P)
+axiom Celarent {S M P : Term}  : (⊢ No_are M P)  → (⊢ All_are S M) → (⊢ No_are S P)
+axiom Darii {S M P : Term}     : (⊢ All_are M P) → (⊢ Some_are S M) → (⊢ Some_are S P)
+axiom Ferio {S M P : Term}     : (⊢ No_are M P)  → (⊢ Some_are S M) → (⊢ Some_arent S P)
 
--- 7. Example Application
+-- Figure 2: Middle Term is Predicate
+axiom Cesare {S M P : Term}    : (⊢ No_are P M)  → (⊢ All_are S M) → (⊢ No_are S P)
+axiom Camestres {S M P : Term} : (⊢ All_are P M) → (⊢ No_are S M)  → (⊢ No_are S P)
+axiom Festino {S M P : Term}   : (⊢ No_are P M)  → (⊢ Some_are S M) → (⊢ Some_arent S P)
+axiom Baroco {S M P : Term}    : (⊢ All_are P M) → (⊢ Some_arent S M) → (⊢ Some_arent S P)
+
+-- Figure 3: Middle Term is Subject
+axiom Darapti {S M P : Term}   : (⊢ All_are M P) → (⊢ All_are M S) → (⊢ Some_are S P)
+axiom Disamis {S M P : Term}   : (⊢ Some_are M P) → (⊢ All_are M S) → (⊢ Some_are S P)
+axiom Datisi {S M P : Term}    : (⊢ All_are M P) → (⊢ Some_are M S) → (⊢ Some_are S P)
+axiom Felapton {S M P : Term}  : (⊢ No_are M P)  → (⊢ All_are M S) → (⊢ Some_arent S P)
+axiom Bocardo {S M P : Term}   : (⊢ Some_arent M P) → (⊢ All_are M S) → (⊢ Some_arent S P)
+axiom Ferison {S M P : Term}   : (⊢ No_are M P)  → (⊢ Some_are M S) → (⊢ Some_arent S P)
+
+-- Figure 4: Reverse arrangement
+axiom Bramantip {S M P : Term} : (⊢ All_are P M) → (⊢ All_are M S) → (⊢ Some_are S P)
+axiom Camenes {S M P : Term}   : (⊢ All_are P M) → (⊢ No_are M S)  → (⊢ No_are S P)
+axiom Dimaris {S M P : Term}   : (⊢ Some_are P M) → (⊢ All_are M S) → (⊢ Some_are S P)
+axiom Fesapo {S M P : Term}    : (⊢ No_are P M)  → (⊢ All_are M S) → (⊢ Some_arent S P)
+axiom Fresison {S M P : Term}  : (⊢ No_are P M)  → (⊢ Some_are M S) → (⊢ Some_arent S P)
+
+-- Example
 axiom egoists : Term
 axiom philosophers : Term
 axiom cynics : Term
@@ -67,4 +87,4 @@ theorem All_cynics_are_philosophers :
   intro h1 h2
   apply Barbara h1 h2
 
-end Aristotle
+end Syllogism
