@@ -20,9 +20,7 @@ structure CategoricalProposition where
 -- 3. The Turnstile (⊢) Notation
 -- We postulate a 'Proof' property for propositions
 axiom Proof : CategoricalProposition → Prop
-
--- Define the notation for the turnstile
-notation "⊢ " p => Proof p
+notation "⊢" p => Proof p
 
 -- 4. Defining the A, I, E, O propositions
 -- Standard Scholastic names: A (All), E (No), I (Some), O (Some...not)
@@ -55,7 +53,7 @@ noncomputable def obvert : CategoricalProposition → CategoricalProposition
   | ⟨quant, qual, s, p⟩ => ⟨quant, complement qual, s, neg p⟩
 
 axiom Barbara {S M P : Term} :
-  ⊢ (All_are M P) → ⊢ (All_are S M) → ⊢ (All_are S P)
+  (⊢ All_are M P) → (⊢ All_are S M) → (⊢ All_are S P)
 
 -- 7. Example Application
 axiom egoists : Term
@@ -63,9 +61,9 @@ axiom philosophers : Term
 axiom cynics : Term
 
 theorem All_cynics_are_philosophers :
-  ⊢ (All_are egoists philosophers) →
-  ⊢ (All_are cynics egoists) →
-  ⊢ (All_are cynics philosophers) := by
+  (⊢ All_are egoists philosophers) →
+  (⊢ All_are cynics egoists) →
+  (⊢ All_are cynics philosophers) := by
   intro h1 h2
   apply Barbara h1 h2
 
