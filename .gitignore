@@ -1,0 +1,22 @@
+# --- Lean/Lake specific ---
+# The build directory contains compiled .olean, .ilean, and binary files
+/.lake/
+/build/
+
+# Dependency source code (downloaded by lake)
+/lake-packages/
+
+# --- IDE specific ---
+# You may want to keep .vscode/ if you have shared project settings,
+# but usually, user-specific data should be ignored.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# --- OS specific ---
+.DS_Store
+Thumbs.db
+
+# --- Temporary files ---
+*.swp
+*~
